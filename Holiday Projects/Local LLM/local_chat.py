@@ -7,7 +7,7 @@ load_dotenv()
 
 client = OpenAI(
     base_url="http://192.168.1.29:8888/v1",
-    api_key= os.getenv("API_KEY_MRLI")
+    api_key= os.getenv("API_KEY")
 )
 
 response = client.chat.completions.create(
