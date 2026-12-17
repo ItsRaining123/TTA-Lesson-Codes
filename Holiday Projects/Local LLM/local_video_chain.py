@@ -39,12 +39,7 @@ def generate_clip(prompt, first_frame=None):
     return call("GET", f"/v1/videos/{job['id']}/content").content
 
 
-def last_frame_as_data_url(mp4_bytes):
-    """Take the final frame of a clip and encode it as a PNG data URL."""
-    frames = iio.imread(mp4_bytes, extension=".mp4")
-    png = iio.imwrite("<bytes>", frames[-1], extension=".png")
-    return "data:image/png;base64," + base64.b64encode(png).decode()
-
+def last_frame_as_data_url():
 
 clips = []
 first_frame = None
